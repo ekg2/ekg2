@@ -1303,7 +1303,7 @@ static COMMAND(rivchat_command_places) {
 		item->uptime =	user ? user->ping_packet.online : 0;
 		item->master =	user ? user->ping_packet.master : 0;
 
-		list_add_sorted(&final, item, rivchat_places_sort);
+		LIST_ADD_SORTED(&final, item, rivchat_places_sort);
 	}
 
 	for (i = 1, l = final; l; l = l->next, i++) {

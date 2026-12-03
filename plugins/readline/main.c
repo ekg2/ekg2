@@ -23,8 +23,9 @@ int config_print_line = 1;
  *
  * obsługuje wciśnięcie Ctrl-C.
  */
-static void sigint_handler()
+static void sigint_handler(int signum)
 {
+	(signum);
 	rl_delete_text(0, rl_end);
 	rl_point = rl_end = 0;
 	putchar('\n');
@@ -36,8 +37,9 @@ static void sigint_handler()
  *
  * osługuje powrót z tła poleceniem ,,fg'', żeby odświeżyć ekran.
  */
-static void sigcont_handler()
+static void sigcont_handler(int signum)
 {
+	(signum);
 	rl_forced_update_display();
 }
 
@@ -47,8 +49,9 @@ static void sigcont_handler()
  * obsługuje zmianę rozmiaru okna.
  */
 #ifdef SIGWINCH
-static void sigwinch_handler()
+static void sigwinch_handler(int signum)
 {
+	(signum);
 	ui_need_refresh = 1;
 }
 #endif

@@ -179,7 +179,7 @@ int plugin_load(const char *name, int prio, int quiet)
 #endif
 
 	plugin_t *pl;
-	int (*plugin_init)() = NULL;
+	int (*plugin_init)(int prio) = NULL;
 
 	g_assert(name);
 	if (plugin_find(name)) {

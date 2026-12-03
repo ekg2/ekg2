@@ -148,9 +148,9 @@ void ncurses_resize(void)
 	window_t *w;
 
 	left = 0;
-	right = stdscr->_maxx + 1;
+	right = getmaxx(stdscr) + 1;
 	top = config_header_size;
-	bottom = stdscr->_maxy + 1 - ncurses_input_size - config_statusbar_size;
+	bottom = getmaxy(stdscr) + 1 - ncurses_input_size - config_statusbar_size;
 	width = right - left;
 	height = bottom - top;
 
@@ -231,10 +231,10 @@ void ncurses_resize(void)
 	}
 
 	if (left < 0)			left = 0;
-	if (left > stdscr->_maxx)	left = stdscr->_maxx;
+	if (left > getmaxx(stdscr))	left = getmaxx(stdscr);
 
 	if (top < 0)			top = 0;
-	if (top > stdscr->_maxy)	top = stdscr->_maxy;
+	if (top > getmaxy(stdscr))	top = getmaxy(stdscr);
 
 	for (w = windows; w; w = w->next) {
 		ncurses_window_t *n = w->priv_data;
@@ -756,9 +756,9 @@ void ncurses_refresh(void)
 		wnoutrefresh(n->window);
 	}
 
-	mvwin(ncurses_status, stdscr->_maxy + 1 - ncurses_input_size - config_statusbar_size, 0);
-	wresize(input, ncurses_input_size, input->_maxx + 1);
-	mvwin(input, stdscr->_maxy - ncurses_input_size + 1, 0);
+	mvwin(ncurses_status, getmaxy(stdscr) + 1 - ncurses_input_size - config_statusbar_size, 0);
+	wresize(input, ncurses_input_size, getmaxx(input) + 1);
+	mvwin(input, getmaxy(stdscr) - ncurses_input_size + 1, 0);
 }
 
 /*
@@ -792,8 +792,9 @@ int ncurses_window_kill(window_t *w)
 }
 
 #ifdef SIGWINCH
-static void sigwinch_handler()
+static void sigwinch_handler(int signum)
 {
+	(signum);
 	signal(SIGWINCH, sigwinch_handler);
 	if (have_winch_pipe) {
 		char c = ' ';
@@ -838,11 +839,11 @@ void ncurses_init(void)
 		assume_default_colors(COLOR_WHITE, COLOR_BLACK);
 	}
 
-	ncurses_screen_width = stdscr->_maxx + 1;
-	ncurses_screen_height = stdscr->_maxy + 1;
+	ncurses_screen_width = getmaxx(stdscr) + 1;
+	ncurses_screen_height = getmaxy(stdscr) + 1;
 
-	ncurses_status = newwin(1, stdscr->_maxx + 1, stdscr->_maxy - 1, 0);
-	input = newwin(1, stdscr->_maxx + 1, stdscr->_maxy, 0);
+	ncurses_status = newwin(1, getmaxx(stdscr) + 1, getmaxy(stdscr) - 1, 0);
+	input = newwin(1, getmaxx(stdscr) + 1, getmaxy(stdscr), 0);
 	keypad(input, TRUE);
 	nodelay(input, TRUE);
 

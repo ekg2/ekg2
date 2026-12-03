@@ -125,7 +125,7 @@ void ncurses_update_real_prompt(ncurses_window_t *n) {
 
 #if 0 /* XXX: shortening */
 
-	const int _maxlen = n->window && n->window->_maxx ? n->window->_maxx : 80;
+	const int _maxlen = n->window && getmaxx(n->window) ? getmaxx(n->window) : 80;
 	const int maxlen = ncurses_noecho ? _maxlen - 3 : _maxlen / 3;
 	xfree(n->prompt_real);
 
@@ -417,7 +417,7 @@ static int ncurses_redraw_input_line(CHAR_T *text) {
 	int attr = A_NORMAL;
 	const int linelen = xwcslen(text);
 	int promptlen = getcurx(input);
-	int width = input->_maxx + 1 - promptlen;
+	int width = getmaxx(input) + 1 - promptlen;
 	int y = getcury(input);
 
 #ifdef HAVE_LIBASPELL
@@ -451,7 +451,7 @@ static int ncurses_redraw_input_line(CHAR_T *text) {
 		if (line_start > 0)
 			mvwaddch(input, y, promptlen, '<');
 		if (linelen && linelen - line_start > width)
-			mvwaddch(input, y, input->_maxx, '>');
+			mvwaddch(input, y, getmaxx(input), '>');
 	}
 	wattrset(input, A_NORMAL);
 	return cur_posx;
@@ -489,7 +489,7 @@ void ncurses_redraw_input(unsigned int ch) {
 				ncurses_fstring_print(input, s, a, -1);
 		
 				if (!ncurses_simple_print(input, ncurses_current->prompt,
-						*a2, input->_maxx / 4)) {
+						*a2, getmaxx(input) / 4)) {
 
 					/* don't change colors or anything
 					 * just disable bold to distinguish */
@@ -510,7 +510,7 @@ void ncurses_redraw_input(unsigned int ch) {
 	/* XXX: cleanup, optimize */
 	{
 		int cur_posx = -1, cur_posy = 0;
-		const int width = input->_maxx - ncurses_current->prompt_len;
+		const int width = getmaxx(input) - ncurses_current->prompt_len;
 
 		if ((line_index - line_start >= width) || (line_index - line_start < 2))
 			line_start = line_index - width/2;
@@ -536,9 +536,9 @@ void ncurses_redraw_input(unsigned int ch) {
 			}
 			wattrset(input, color_pair(COLOR_BLACK, COLOR_BLACK) | A_BOLD);
 			if (lines_start>0)
-				mvwaddch(input, 0, input->_maxx, '^');
+				mvwaddch(input, 0, getmaxx(input), '^');
 			if (g_strv_length((char **) ncurses_lines)-lines_start > MULTILINE_INPUT_SIZE)
-				mvwaddch(input, MULTILINE_INPUT_SIZE-1, input->_maxx, 'v');
+				mvwaddch(input, MULTILINE_INPUT_SIZE-1, getmaxx(input), 'v');
 			wattrset(input, A_NORMAL);
 		} else {
 #if 0

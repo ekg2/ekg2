@@ -202,22 +202,25 @@ void ekg_loop() {
 	return;
 }
 #ifndef NO_POSIX_SYSTEM
-static void handle_sigusr1()
+static void handle_sigusr1(int signum)
 {
+	(signum);
 	debug("sigusr1 received\n");
 	query_emit(NULL, "ekg-sigusr1");
 	signal(SIGUSR1, handle_sigusr1);
 }
 
-static void handle_sigusr2()
+static void handle_sigusr2(int signum)
 {
+	(signum);
 	debug("sigusr2 received\n");
 	query_emit(NULL, "ekg-sigusr2");
 	signal(SIGUSR2, handle_sigusr2);
 }
 
-static void handle_sighup()
+static void handle_sighup(int signum)
 {
+	(signum);
 	ekg_exit();
 }
 
@@ -263,16 +266,18 @@ static void handle_fatal_signal(char *message)
 }
 
 /* See handle_fatal_signal comment. */
-static void handle_sigabrt()
+static void handle_sigabrt(int signum)
 {
+	(signum);
 	signal(SIGABRT, SIG_DFL);
 	handle_fatal_signal("Abnormal program termination");
 	raise(SIGABRT);
 }
 
 /* See handle_fatal_signal comment. */
-static void handle_sigsegv()
+static void handle_sigsegv(int signum)
 {
+	(signum);
 	signal(SIGSEGV, SIG_DFL);
 	handle_fatal_signal("Segmentation violation detected");
 	raise(SIGSEGV);
@@ -946,7 +951,7 @@ void ekg_exit()
 	aliases_destroy();
 	theme_free();
 	variables_destroy();
-	script_variables_free(1);
+	script_variables_free();
 	emoticons_destroy();
 	commands_destroy();
 	binding_free();

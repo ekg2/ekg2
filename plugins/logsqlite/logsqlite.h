@@ -31,7 +31,7 @@
 # define sqlite_t sqlite
 #endif
 
-extern char *logsqlite_prepare_path();
+extern char *logsqlite_prepare_path(session_t * session, time_t sent);
 extern QUERY(logsqlite_msg_handler);
 extern QUERY(logsqlite_status_handler);
 extern int logsqlite_theme_init();
