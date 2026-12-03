@@ -72,7 +72,7 @@ static void window_printat(WINDOW *w, const /*locale*/ char *format, /*locale*/ 
 
 	p = format;
 
-	while (*p && *p != '}' && getcurx(w) <= w->_maxx) {
+	while (*p && *p != '}' && getcurx(w) <= getmaxx(w)) {
 		int i, nest;
 
 		if (*p != '%') {
@@ -141,7 +141,7 @@ static void window_printat(WINDOW *w, const /*locale*/ char *format, /*locale*/ 
 			if (!strncmp(p, data[i].name, len) && p[len] == '}') {
 				char *text = data[i].text;
 
-				while (*text && getcurx(w) <= w->_maxx) {
+				while (*text && getcurx(w) <= getmaxx(w)) {
 					if (*text == '%' && data[i].percent_ok) {
 						text++;
 
@@ -295,7 +295,7 @@ static void reprint_statusbar(WINDOW *w, int y, const gchar *format, /*locale*/ 
 	window_printat(w, tmp, data, COLOR_WHITE, 0, COLOR_BLUE);
 	g_free(tmp);
 
-	mvwhline(w, y, getcurx(w), ' ', w->_maxx);
+	mvwhline(w, y, getcurx(w), ' ', getmaxx(w));
 
 	config_display_color = backup_display_color;
 }
@@ -521,9 +521,9 @@ void header_statusbar_resize(const char *dummy)
 
 	if (config_header_size) {
 		if (!ncurses_header)
-			ncurses_header = newwin(config_header_size, stdscr->_maxx + 1, 0, 0);
+			ncurses_header = newwin(config_header_size, getmaxx(stdscr) + 1, 0, 0);
 		else
-			wresize(ncurses_header, config_header_size, stdscr->_maxx + 1);
+			wresize(ncurses_header, config_header_size, getmaxx(stdscr) + 1);
 	}
 
 	if (!config_header_size && ncurses_header) {
@@ -533,8 +533,8 @@ void header_statusbar_resize(const char *dummy)
 
 	ncurses_resize();
 
-	wresize(ncurses_status, config_statusbar_size, stdscr->_maxx + 1);
-	mvwin(ncurses_status, stdscr->_maxy + 1 - ncurses_input_size - config_statusbar_size, 0);
+	wresize(ncurses_status, config_statusbar_size, getmaxx(stdscr) + 1);
+	mvwin(ncurses_status, getmaxy(stdscr) + 1 - ncurses_input_size - config_statusbar_size, 0);
 
 	update_statusbar(0);
 

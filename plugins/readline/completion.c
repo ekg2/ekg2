@@ -9,7 +9,7 @@
 
 #include <ekg/completion.h>
 
-extern char **completion_matches();
+extern char **completion_matches(const char *, rl_compentry_func_t *);
 
 static char *rl_strndup(gchar *s, gssize n) {
 	static GString *buf = NULL;
@@ -110,7 +110,7 @@ char *multi_generator(char *text, int state) {
 			one_and_only = rl_strndup(buffer+start, n);
 
 			g_string_free(buf, TRUE);
-			return completion_matches(text, one_generator);
+			return completion_matches(text, (rl_compentry_func_t *)one_generator);
 		}
 
 		for(i=0;i<n;i++) {
@@ -124,5 +124,5 @@ char *multi_generator(char *text, int state) {
 	}
 
 	g_string_free(buf, TRUE);
-	return completion_matches(text, multi_generator);
+	return completion_matches(text, (rl_compentry_func_t *)multi_generator);
 }

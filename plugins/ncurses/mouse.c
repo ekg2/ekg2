@@ -187,8 +187,8 @@ void ncurses_mouse_clicked_handler(int x, int y, int mouse_flag)
 
 	if (!w) { /* special screen sections */
 			/* input */
-		if (y > stdscr->_maxy - input_size + 1) {
-			y -= (stdscr->_maxy - input_size + 2);
+		if (y > getmaxy(stdscr) - input_size + 1) {
+			y -= (getmaxy(stdscr) - input_size + 2);
 			x--;
 
 			if (input_size == 1) {
@@ -233,7 +233,7 @@ void ncurses_mouse_clicked_handler(int x, int y, int mouse_flag)
 					ncurses_lines_adjust();
 				}
 			}
-		} else if (y > stdscr->_maxy - input_size - config_statusbar_size + 1) {
+		} else if (y > getmaxy(stdscr) - input_size - config_statusbar_size + 1) {
 			if (mouse_flag == EKG_SCROLLED_UP)
 				command_exec(window_current->target, window_current->session, "/window prev", 0);
 			else if (mouse_flag == EKG_SCROLLED_DOWN)
